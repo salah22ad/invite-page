@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة لاستخدام تطبيق عرض سعر</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 20px; background-color: #f4f4f9; }
+        .container { max-width: 400px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        p { color: #555; }
+        .code-box { background: #eef; padding: 15px; border-radius: 5px; margin: 20px 0; border: 2px dashed #ccc; }
+        .code { font-size: 1.5em; font-weight: bold; color: #d63384; letter-spacing: 2px; }
+        .button { display: inline-block; padding: 12px 25px; font-size: 1em; color: #fff; background-color: #0d6efd; border-radius: 5px; text-decoration: none; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>دعوة خاصة لك!</h1>
+        <p>لقد تمت دعوتك لتجربة تطبيق "عرض سعر". اتبع الخطوات التالية:</p>
+        
+        <div id="instruction-box">
+            </div>
+    </div>
+
+    <script>
+        // دالة لتجربة فتح التطبيق عبر الرابط العميق
+        function openApp(refCode) {
+            // استخدام رابط عميق مخصص للتطبيق
+            const appUri = "pricequote://invite?ref=" + refCode;
+            window.location.href = appUri;
+        }
+
+        // دالة لإعادة التوجيه إلى رابط التحميل
+        function redirectToDownload() {
+            const downloadUrl = "https://www.4shared.com/s/fKqzh8P_6ge";
+            window.location.href = downloadUrl;
+        }
+
+        // عند تحميل الصفحة
+        window.onload = function() {
+            const params = new URLSearchParams(window.location.search);
+            const refCode = params.get('ref'); // الحصول على كود الداعي من الرابط
+            const instructionBox = document.getElementById('instruction-box');
+
+            if (!refCode) {
+                instructionBox.innerHTML = "<p>رابط الدعوة غير صالح.</p>";
+                return;
+            }
+
+            // عرض كود الدعوة والتعليمات
+            instructionBox.innerHTML = `
+                <div class="code-box">
+                    <p>هذا هو كود دعوتك (احتفظ به):</p>
+                    <p class="code">${refCode}</p>
+                </div>
+                <p>1. اضغط على زر "تحميل التطبيق".</p>
+                <p>2. بعد التثبيت، قم بتسجيل الدخول.</p>
+                <p>3. سيطلب منك التطبيق إدخال كود الدعوة أعلاه لتحصل على مكافأتك.</p>
+                <a href="#" onclick="redirectToDownload()" class="button">تحميل التطبيق الآن</a>
+            `;
+
+            // محاولة فتح التطبيق مباشرة
+            // نعطي مهلة بسيطة قبل إعادة التوجيه للسماح للتطبيق بالفتح
+            setTimeout(() => {
+                // هذا الجزء يعمل بشكل أفضل على بعض المتصفحات
+                // إذا لم يتمكن من فتح التطبيق، سيظل المستخدم في الصفحة ويرى التعليمات.
+            }, 500);
+            
+            openApp(refCode);
+        };
+    </script>
+</body>
+</html>
